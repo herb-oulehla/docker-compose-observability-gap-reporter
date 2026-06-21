@@ -1,0 +1,224 @@
+{
+  "generated_at": "2026-06-21T16:21:19.521046+00:00",
+  "mode": "public raw Compose validation; reporter scan is local/read-only",
+  "examples_fetched": 4,
+  "compose_files": 4,
+  "services": 12,
+  "findings": 86,
+  "severity_counts": {
+    "high": 10,
+    "medium": 15,
+    "low": 61
+  },
+  "examples": [
+    {
+      "name": "docker-awesome-compose-nextcloud-redis-mariadb",
+      "upstream": "docker/awesome-compose",
+      "source_url": "https://raw.githubusercontent.com/docker/awesome-compose/master/nextcloud-redis-mariadb/compose.yaml",
+      "profile": "generic",
+      "why": "Official Docker sample for a typical Nextcloud + Redis + MariaDB self-hosted stack.",
+      "compose_files": 1,
+      "services": 3,
+      "findings": 20,
+      "severity_counts": {
+        "high": 3,
+        "medium": 4,
+        "low": 13
+      },
+      "parser_modes": [
+        "pyyaml"
+      ],
+      "top_findings": [
+        {
+          "severity": "high",
+          "message": "Compose file `compose.yaml` service `nc` environment key `MYSQL_PASSWORD` looks secret-like; use Docker secrets or external secret injection."
+        },
+        {
+          "severity": "high",
+          "message": "Compose file `compose.yaml` service `db` environment key `MYSQL_ROOT_PASSWORD` looks secret-like; use Docker secrets or external secret injection."
+        },
+        {
+          "severity": "high",
+          "message": "Compose file `compose.yaml` service `db` environment key `MYSQL_PASSWORD` looks secret-like; use Docker secrets or external secret injection."
+        },
+        {
+          "severity": "medium",
+          "message": "Compose file `compose.yaml` service `nc` has no healthcheck; readiness and restart diagnosis are weaker."
+        },
+        {
+          "severity": "medium",
+          "message": "Compose file `compose.yaml` service `nc` publishes host port `80:80`; verify exposure, firewall, and reverse-proxy intent."
+        },
+        {
+          "severity": "medium",
+          "message": "Compose file `compose.yaml` service `redis` has no healthcheck; readiness and restart diagnosis are weaker."
+        },
+        {
+          "severity": "medium",
+          "message": "Compose file `compose.yaml` service `db` has no healthcheck; readiness and restart diagnosis are weaker."
+        },
+        {
+          "severity": "low",
+          "message": "Compose file `compose.yaml` defines no top-level secrets; verify secret injection approach."
+        }
+      ]
+    },
+    {
+      "name": "docker-awesome-compose-prometheus-grafana",
+      "upstream": "docker/awesome-compose",
+      "source_url": "https://raw.githubusercontent.com/docker/awesome-compose/master/prometheus-grafana/compose.yaml",
+      "profile": "generic",
+      "why": "Official Docker observability sample; useful low-friction parser check for monitoring stacks.",
+      "compose_files": 1,
+      "services": 2,
+      "findings": 17,
+      "severity_counts": {
+        "high": 1,
+        "medium": 6,
+        "low": 10
+      },
+      "parser_modes": [
+        "pyyaml"
+      ],
+      "top_findings": [
+        {
+          "severity": "high",
+          "message": "Compose file `compose.yaml` service `grafana` environment key `GF_SECURITY_ADMIN_PASSWORD` looks secret-like; use Docker secrets or external secret injection."
+        },
+        {
+          "severity": "medium",
+          "message": "Compose file `compose.yaml` service `prometheus` image has no explicit tag or digest."
+        },
+        {
+          "severity": "medium",
+          "message": "Compose file `compose.yaml` service `prometheus` has no healthcheck; readiness and restart diagnosis are weaker."
+        },
+        {
+          "severity": "medium",
+          "message": "Compose file `compose.yaml` service `prometheus` publishes host port `9090:9090`; verify exposure, firewall, and reverse-proxy intent."
+        },
+        {
+          "severity": "medium",
+          "message": "Compose file `compose.yaml` service `grafana` image has no explicit tag or digest."
+        },
+        {
+          "severity": "medium",
+          "message": "Compose file `compose.yaml` service `grafana` has no healthcheck; readiness and restart diagnosis are weaker."
+        },
+        {
+          "severity": "medium",
+          "message": "Compose file `compose.yaml` service `grafana` publishes host port `3000:3000`; verify exposure, firewall, and reverse-proxy intent."
+        },
+        {
+          "severity": "low",
+          "message": "Compose file `compose.yaml` defines services but no explicit top-level networks; default network policy may be implicit."
+        }
+      ]
+    },
+    {
+      "name": "immich-server-compose",
+      "upstream": "immich-app/immich",
+      "source_url": "https://raw.githubusercontent.com/immich-app/immich/main/docker/docker-compose.yml",
+      "profile": "generic",
+      "why": "Popular photo/self-hosted app with a real multi-service Compose file.",
+      "compose_files": 1,
+      "services": 4,
+      "findings": 26,
+      "severity_counts": {
+        "high": 1,
+        "medium": 2,
+        "low": 23
+      },
+      "parser_modes": [
+        "pyyaml"
+      ],
+      "top_findings": [
+        {
+          "severity": "high",
+          "message": "Compose file `docker-compose.yml` service `database` environment key `POSTGRES_PASSWORD` looks secret-like; use Docker secrets or external secret injection."
+        },
+        {
+          "severity": "medium",
+          "message": "Compose file `docker-compose.yml` service `immich-server` publishes host port `2283:2283`; verify exposure, firewall, and reverse-proxy intent."
+        },
+        {
+          "severity": "medium",
+          "message": "Compose file `docker-compose.yml` service `immich-server` mounts sensitive host path `/etc/localtime`."
+        },
+        {
+          "severity": "low",
+          "message": "Compose file `docker-compose.yml` defines services but no explicit top-level networks; default network policy may be implicit."
+        },
+        {
+          "severity": "low",
+          "message": "Compose file `docker-compose.yml` defines no top-level secrets; verify secret injection approach."
+        },
+        {
+          "severity": "low",
+          "message": "Compose file `docker-compose.yml` service `immich-server` uses `restart: always`; verify this is intended for maintenance windows."
+        },
+        {
+          "severity": "low",
+          "message": "Compose file `docker-compose.yml` service `immich-server` uses `depends_on` without `condition: service_healthy`; startup ordering may not mean readiness."
+        },
+        {
+          "severity": "low",
+          "message": "Compose file `docker-compose.yml` service `immich-server` has no obvious CPU/memory limits or reservations."
+        }
+      ]
+    },
+    {
+      "name": "n8n-hosting-with-postgres-compose",
+      "upstream": "n8n-io/n8n-hosting",
+      "source_url": "https://raw.githubusercontent.com/n8n-io/n8n-hosting/main/docker-compose/withPostgres/docker-compose.yml",
+      "profile": "generic",
+      "why": "Popular automation/self-hosting example with application + Postgres services.",
+      "compose_files": 1,
+      "services": 3,
+      "findings": 23,
+      "severity_counts": {
+        "high": 5,
+        "medium": 3,
+        "low": 15
+      },
+      "parser_modes": [
+        "pyyaml"
+      ],
+      "top_findings": [
+        {
+          "severity": "high",
+          "message": "Compose file `docker-compose.yml` service `postgres` environment key `POSTGRES_PASSWORD` looks secret-like; use Docker secrets or external secret injection."
+        },
+        {
+          "severity": "high",
+          "message": "Compose file `docker-compose.yml` service `postgres` environment key `POSTGRES_NON_ROOT_PASSWORD` looks secret-like; use Docker secrets or external secret injection."
+        },
+        {
+          "severity": "high",
+          "message": "Compose file `docker-compose.yml` service `n8n` environment key `DB_POSTGRESDB_PASSWORD` looks secret-like; use Docker secrets or external secret injection."
+        },
+        {
+          "severity": "high",
+          "message": "Compose file `docker-compose.yml` service `n8n` environment key `N8N_RUNNERS_AUTH_TOKEN` looks secret-like; use Docker secrets or external secret injection."
+        },
+        {
+          "severity": "high",
+          "message": "Compose file `docker-compose.yml` service `n8n-runner` environment key `N8N_RUNNERS_AUTH_TOKEN` looks secret-like; use Docker secrets or external secret injection."
+        },
+        {
+          "severity": "medium",
+          "message": "Compose file `docker-compose.yml` service `n8n` has no healthcheck; readiness and restart diagnosis are weaker."
+        },
+        {
+          "severity": "medium",
+          "message": "Compose file `docker-compose.yml` service `n8n` publishes host port `5678:5678`; verify exposure, firewall, and reverse-proxy intent."
+        },
+        {
+          "severity": "medium",
+          "message": "Compose file `docker-compose.yml` service `n8n-runner` has no healthcheck; readiness and restart diagnosis are weaker."
+        }
+      ]
+    }
+  ],
+  "failed_examples": []
+}

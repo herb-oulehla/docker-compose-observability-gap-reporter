@@ -1,0 +1,32 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    network_mode: host
+    volumes:
+      - ./homeassistant:/config
+      - /dev/ttyUSB0:/dev/ttyUSB0
+    environment:
+      HA_TOKEN: "sample-redacted-value-not-for-report"
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    volumes:
+      - ./mosquitto:/mosquitto/config
+  zigbee2mqtt:
+    image: koenkk/zigbee2mqtt:latest
+    devices:
+      - /dev/ttyACM0:/dev/ttyACM0
+    depends_on:
+      - mosquitto
+  esphome:
+    image: ghcr.io/esphome/esphome:2025.1
+    network_mode: host
+    volumes:
+      - ./esphome:/config
+  matter-server:
+    image: ghcr.io/home-assistant-libs/python-matter-server:stable
+    network_mode: host
+  nodered:
+    image: nodered/node-red:latest
+    ports:
+      - "1880:1880"

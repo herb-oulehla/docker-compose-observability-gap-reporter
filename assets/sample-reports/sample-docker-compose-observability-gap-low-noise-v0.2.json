@@ -1,0 +1,63 @@
+{
+  "root": "tools/docker-compose-observability-gap-reporter/sample-low-noise-selfhosted-compose-repo",
+  "profile": "generic",
+  "generated_at": "2026-06-21T06:03:05.621007+00:00",
+  "compose_files": [
+    "compose.yaml"
+  ],
+  "compose_summaries": [
+    {
+      "path": "compose.yaml",
+      "parser": "simple-yaml",
+      "services": [
+        "app",
+        "postgres",
+        "redis",
+        "reverse-proxy"
+      ]
+    }
+  ],
+  "service_count": 4,
+  "service_summaries": [
+    {
+      "compose_file": "compose.yaml",
+      "name": "reverse-proxy",
+      "image": "caddy:2.8",
+      "has_healthcheck": true,
+      "has_restart": true,
+      "published_ports": [],
+      "ha_service_kinds": []
+    },
+    {
+      "compose_file": "compose.yaml",
+      "name": "app",
+      "image": "ghcr.io/example/selfhosted-app:1.4.2",
+      "has_healthcheck": true,
+      "has_restart": true,
+      "published_ports": [],
+      "ha_service_kinds": []
+    },
+    {
+      "compose_file": "compose.yaml",
+      "name": "postgres",
+      "image": "postgres:16.3",
+      "has_healthcheck": true,
+      "has_restart": true,
+      "published_ports": [],
+      "ha_service_kinds": []
+    },
+    {
+      "compose_file": "compose.yaml",
+      "name": "redis",
+      "image": "redis:7.2",
+      "has_healthcheck": true,
+      "has_restart": true,
+      "published_ports": [],
+      "ha_service_kinds": []
+    }
+  ],
+  "findings": [],
+  "suppression_config": null,
+  "suppressed_findings": [],
+  "suppressed_findings_count": 0
+}

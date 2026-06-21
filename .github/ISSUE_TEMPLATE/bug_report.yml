@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a parser or reporting bug using synthetic/redacted input only.
+title: "Bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste secrets, `.env` values, real domains, IP topology, private logs, credentials, tokens, customer data, or personal data. Use synthetic or redacted Compose snippets only.
+  - type: textarea
+    id: synthetic-compose
+    attributes:
+      label: Synthetic or redacted Compose snippet
+      description: Minimal input that reproduces the issue. No secrets or private topology.
+      render: yaml
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command used
+      placeholder: python3 tools/docker-compose-observability-gap-reporter/docker-compose-observability-gap-reporter-v0.2.py ./fixture report.md

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Safety boundary
+    url: https://github.com/herb-oulehla/docker-compose-observability-gap-reporter#safety-boundary
+    about: Read before opening an issue. Do not paste secrets, .env values, private logs, IP topology, domains, credentials, or personal data.
